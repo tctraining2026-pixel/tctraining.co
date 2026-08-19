@@ -1,0 +1,17 @@
+{
+  "name": "تنوير للحلول الإدارية والتدريب",
+  "short_name": "تنوير",
+  "description": "رؤية تطويرية لمستقبل أفضل — لوحة التحكم والموقع",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12243c",
+  "theme_color": "#12243c",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/brand/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/brand/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

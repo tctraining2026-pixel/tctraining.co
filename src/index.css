@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Libre Baskerville", "Georgia", serif;
+  --color-navy: #12243c;
+  --color-navy-deep: #0b1828;
+  --color-navy-soft: #1c3554;
+  --color-gold: #c4a056;
+  --color-gold-dark: #9a7a38;
+  --color-cream: #f6f1e6;
+  --color-paper: #fbfaf6;
+  --color-ink: #1a2433;
+  --color-muted: #5c6774;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c4a056;
+  color: #0b1828;
+}
+
+.geo-bg {
+  background-color: var(--color-navy);
+  background-image: url("/brand/pattern.svg");
+  background-size: 220px 220px;
+}
+
+.geo-light {
+  background-image: url("/brand/pattern.svg");
+  background-size: 280px 280px;
+  background-repeat: repeat;
+}
+
+.gold-rule {
+  height: 3px;
+  width: 72px;
+  background: #c4a056;
+}
+
+.hero-shade {
+  background: #0b1828;
+  opacity: 0.35;
+}
+
+[dir="rtl"] .hero-shade {
+  background: #0b1828cc;
+  mask-image: linear-gradient(to left, #000 18%, transparent 78%);
+}
+
+[dir="ltr"] .hero-shade {
+  background: #0b1828cc;
+  mask-image: linear-gradient(to right, #000 18%, transparent 78%);
+}
+
+@keyframes hero-ken {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-ken {
+  animation: hero-ken 7.5s ease-out forwards;
+}
+
+@keyframes hero-copy {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy {
+  animation: hero-copy 0.55s ease;
+}
+
+@keyframes hero-tab {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.hero-tab-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: #12243c;
+  animation: hero-tab 7.5s linear;
+}
+
+.hero-progress {
+  width: 0%;
+  animation: hero-tab 7.5s linear forwards;
+}
+
+.admin-shell {
+  font-family: "Cairo", "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  width: 100%;
+  max-width: none;
+  direction: rtl;
+}
+
+html.admin-mode,
+html.admin-mode body,
+html.admin-mode #root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken,
+  .hero-copy,
+  .hero-tab-progress,
+  .hero-progress {
+    animation: none;
+  }
+}
