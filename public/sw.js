@@ -1,4 +1,4 @@
-const CACHE = "tanweer-v1";
+const CACHE = "tanweer-v2";
 const PRECACHE = ["/", "/manifest.webmanifest", "/brand/logo.png"];
 
 self.addEventListener("install", (event) => {

@@ -325,12 +325,6 @@ function OfficeForm({
         <Field label="Legal name">
           <input className={inputCls} value={office.legalNameEn} onChange={(e) => onChange((o) => (o.legalNameEn = e.target.value))} />
         </Field>
-        <Field label="السجل التجاري">
-          <input className={inputCls} value={office.cr} onChange={(e) => onChange((o) => (o.cr = e.target.value))} />
-        </Field>
-        <Field label="ترخيص التدريب">
-          <input className={inputCls} value={office.license} onChange={(e) => onChange((o) => (o.license = e.target.value))} />
-        </Field>
         <Field label="المدينة عربي">
           <input className={inputCls} value={office.cityAr} onChange={(e) => onChange((o) => (o.cityAr = e.target.value))} />
         </Field>
@@ -345,6 +339,9 @@ function OfficeForm({
         </Field>
         <Field label="الهاتف">
           <input className={inputCls} value={office.phone} onChange={(e) => onChange((o) => (o.phone = e.target.value))} />
+        </Field>
+        <Field label="الفاكس">
+          <input className={inputCls} value={office.fax} onChange={(e) => onChange((o) => (o.fax = e.target.value))} />
         </Field>
         <Field label="واتساب (بدون +)">
           <input className={inputCls} value={office.whatsapp} onChange={(e) => onChange((o) => (o.whatsapp = e.target.value))} />

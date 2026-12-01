@@ -33,7 +33,7 @@ function AuthShell({
         <div className="mb-6 text-center">
           <img src="/brand/logo.png" alt="تنوير" className="mx-auto h-16 w-16 rounded-2xl bg-white object-contain p-1" />
           <h1 className="mt-4 text-2xl font-bold text-white">{title}</h1>
-          <p className="mt-1 text-sm text-gold">لوحة تحكم تنوير — هوية سعودية</p>
+          <p className="mt-1 text-sm text-gold">لوحة تحكم تنوير</p>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-2xl">{children}</div>
       </div>
@@ -47,8 +47,8 @@ export function AdminLogin() {
   const nav = useNavigate();
   const loc = useLocation();
   const from = (loc.state as { from?: string } | null)?.from ?? "/admin";
-  const [email, setEmail] = useState(sec.hideDemoHint ? "" : "admin@tanweer.sa");
-  const [password, setPassword] = useState(sec.hideDemoHint ? "" : "Tanweer@2030");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [captchaOk, setCaptchaOk] = useState(!sec.captchaOnLogin);
   const [captchaKey, setCaptchaKey] = useState(0);
@@ -99,11 +99,6 @@ export function AdminLogin() {
             </Link>
           ) : null}
         </div>
-        {sec.hideDemoHint ? null : (
-          <p className="rounded-xl bg-cream px-3 py-2 text-xs text-muted">
-            الحساب التجريبي: admin@tanweer.sa / Tanweer@2030
-          </p>
-        )}
       </form>
     </AuthShell>
   );

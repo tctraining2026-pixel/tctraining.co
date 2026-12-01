@@ -161,14 +161,9 @@ export function Contact() {
                 <p className="mt-2 text-sm leading-7 text-muted">
                   {lang === "ar" ? office.addressAr : office.addressEn}
                 </p>
-                <p className="mt-2 text-sm">{office.phone}</p>
-                <p className="text-sm">{office.email}</p>
-                <p className="mt-2 text-xs text-muted">
-                  {lang === "ar" ? "السجل التجاري" : "CR"}: {office.cr}
-                </p>
-                <p className="text-xs text-muted">
-                  {lang === "ar" ? "ترخيص التدريب" : "Training license"}: {office.license}
-                </p>
+                <p className="mt-2 text-sm" dir="ltr">{office.phone}</p>
+                {office.fax ? <p className="text-sm" dir="ltr">{lang === "ar" ? "فاكس" : "Fax"}: {office.fax}</p> : null}
+                <p className="text-sm" dir="ltr">{office.email}</p>
                 {chat ? (
                   <a className="mt-3 inline-block text-sm font-semibold text-navy underline" href={chat}>
                     WhatsApp

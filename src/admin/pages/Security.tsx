@@ -163,7 +163,6 @@ export function SecurityPage() {
                   ["سياسة كلمة مرور قوية", s.requireStrongPassword],
                   ["منع التضمين في إطار", s.blockIframe],
                   ["فرض HTTPS", s.forceHttps],
-                  ["إخفاء تلميح الحساب التجريبي", s.hideDemoHint],
                 ] as const
               ).map(([label, on]) => (
                 <li key={label} className="flex items-center justify-between">
@@ -320,11 +319,6 @@ export function SecurityPage() {
             checked={s.captchaOnLogin}
             onChange={(v) => setSec((x) => (x.captchaOnLogin = v))}
             label="تحقق بشري عند تسجيل الدخول"
-          />
-          <Toggle
-            checked={s.hideDemoHint}
-            onChange={(v) => setSec((x) => (x.hideDemoHint = v))}
-            label="إخفاء تلميح الحساب التجريبي من صفحة الدخول"
           />
           <Toggle
             checked={s.requireStrongPassword}

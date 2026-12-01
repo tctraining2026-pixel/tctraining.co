@@ -4,8 +4,9 @@ import { applyBrandColors, useBrand } from "../admin/brand";
 import { useAdmin } from "../admin/context";
 import { hourCount, overHourLimit, pathBlocked } from "../admin/security";
 import { useSite } from "../context/SiteContext";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { PublicState } from "../design/ui";
+import { SiteFooter } from "./site/SiteFooter";
+import { SiteHeader } from "./site/SiteHeader";
 
 function GuardScreen({ title, body }: { title: string; body: string }) {
   return (
@@ -87,29 +88,33 @@ export function Layout() {
     );
   }
 
+  const home = loc.pathname === "/";
+
   return (
-    <div className="flex min-h-svh flex-col">
-      {maintenance ? (
-        <div className="bg-gold px-4 py-2 text-center text-sm font-semibold text-navy-deep">
-          {lang === "ar" ? sec.maintenanceAr : sec.maintenanceEn}
-        </div>
-      ) : null}
-      <Header />
-      <main className="flex-1">
-        {blocked ? (
-          <GuardScreen
-            title={lang === "ar" ? "غير متاح" : "Unavailable"}
-            body={
-              lang === "ar"
-                ? "هذا المسار محظور من إعدادات الحماية."
-                : "This path is blocked by the security settings."
-            }
-          />
-        ) : (
-          <Outlet />
-        )}
-      </main>
-      <Footer />
-    </div>
+    <PublicState>
+      <div className="flex min-h-svh flex-col">
+        {maintenance ? (
+          <div className="bg-gold px-4 py-2 text-center text-sm font-semibold text-navy-deep">
+            {lang === "ar" ? sec.maintenanceAr : sec.maintenanceEn}
+          </div>
+        ) : null}
+        <SiteHeader />
+        <main className={home ? undefined : "subpage"}>
+          {blocked ? (
+            <GuardScreen
+              title={lang === "ar" ? "غير متاح" : "Unavailable"}
+              body={
+                lang === "ar"
+                  ? "هذا المسار محظور من إعدادات الحماية."
+                  : "This path is blocked by the security settings."
+              }
+            />
+          ) : (
+            <Outlet />
+          )}
+        </main>
+        <SiteFooter />
+      </div>
+    </PublicState>
   );
 }

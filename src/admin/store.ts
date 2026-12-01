@@ -16,6 +16,8 @@ import type {
   Redirect,
   Role,
   Settings,
+  SiteIdentity,
+  SiteOffice,
   Ticket,
   User,
   Visit,
@@ -421,7 +423,7 @@ const settings: Settings = {
     sessionMinutes: 60,
     minPasswordLength: 8,
     requireStrongPassword: true,
-    hideDemoHint: false,
+    hideDemoHint: true,
     logFailedLogins: true,
     forceHttps: false,
     noReferrer: false,
@@ -504,46 +506,48 @@ Sitemap: https://tanweer.sa/sitemap.xml`,
     logo: "/brand/logo.png",
     partnerLineAr: "شريك تنمية القدرات البشرية للجهات الحكومية والخاصة والتعليمية",
     partnerLineEn: "A human-capability partner for government, private, and education entities",
-    footerLegalAr: "البيانات القانونية أدناه مؤقتة وتُستبدل من الأوراق الرسمية.",
-    footerLegalEn: "Legal details below are placeholders and will be replaced from official papers.",
+    footerLegalAr: "",
+    footerLegalEn: "",
     rightsAr: "جميع الحقوق محفوظة",
     rightsEn: "All rights reserved",
     defaultLang: "ar",
     showLangSwitch: true,
     colors: { navy: "#12243c", gold: "#c4a056", cream: "#f6f1e6" },
-    social: { twitter: "", linkedin: "", instagram: "", youtube: "", whatsapp: "9665XXXXXXXX" },
+    social: { twitter: "", linkedin: "", instagram: "", youtube: "", whatsapp: "966506371254" },
     hoursAr: "الأحد–الخميس · 8:00–17:00",
     hoursEn: "Sun–Thu · 8:00–17:00",
     mapKsa: "",
     mapEg: "",
-    formEmail: "info@tanweer.sa",
+    formEmail: "info@tctraining.co",
     ksa: {
       enabled: true,
       legalNameAr: "شركة تنوير للحلول الإدارية والتدريب",
       legalNameEn: "Tanweer for Administrative Solutions & Training",
-      cr: "70XXXXXXXX",
-      license: "TVTC-XXXXX",
-      cityAr: "الرياض",
-      cityEn: "Riyadh",
-      addressAr: "حي [يُستبدل]، طريق [يُستبدل]، الرياض، المملكة العربية السعودية",
-      addressEn: "[District], [Street], Riyadh, Kingdom of Saudi Arabia",
-      phone: "+966 5X XXX XXXX",
-      whatsapp: "9665XXXXXXXX",
-      email: "ksa@tanweer.example",
+      cr: "",
+      license: "",
+      cityAr: "المدينة المنورة",
+      cityEn: "Madinah",
+      addressAr: "المملكة العربية السعودية، المدينة المنورة، حي المطار، حبيب ابن فويك، الرمز البريدي 42341، رقم الوحدة 3",
+      addressEn: "Unit 3, Habib Ibn Fuwaik, Al-Matar District, Madinah 42341, Saudi Arabia",
+      phone: "+966506371254",
+      fax: "+966148300575",
+      whatsapp: "966506371254",
+      email: "info@tctraining.co",
     },
     egypt: {
       enabled: true,
       legalNameAr: "شركة تنوير للحلول الإدارية والتدريب",
       legalNameEn: "Tanweer for Administrative Solutions & Training",
-      cr: "0XXXXXXXX",
-      license: "EG-TRAIN-XXXX",
+      cr: "",
+      license: "",
       cityAr: "القاهرة",
       cityEn: "Cairo",
-      addressAr: "[المنطقة]، [الشارع]، القاهرة، جمهورية مصر العربية",
-      addressEn: "[District], [Street], Cairo, Arab Republic of Egypt",
-      phone: "+20 1X XXX XXXX",
-      whatsapp: "201XXXXXXXX",
-      email: "egypt@tanweer.example",
+      addressAr: "1 ميدان روكسي، الدور السادس، مكتب رقم A1، غرفة المحافظة 1، 4460220 القاهرة، الرمز البريدي 11311، مصر",
+      addressEn: "1 Roxy Square, 6th floor, Office A1, Governorate Room 1, Cairo 4460220, Postal code 11311, Egypt",
+      phone: "+966506371554 · +20122289142",
+      fax: "",
+      whatsapp: "966506371554",
+      email: "info@tctraining.co",
     },
   },
 };
@@ -566,6 +570,33 @@ export const seed: AdminState = {
   visits,
   settings,
 };
+
+function staleOffice(office: Partial<SiteOffice> | undefined) {
+  if (!office) return true;
+  const blob = `${office.addressAr ?? ""} ${office.addressEn ?? ""} ${office.phone ?? ""} ${office.email ?? ""} ${office.cr ?? ""} ${office.license ?? ""}`;
+  return /يُستبدل|\[|X{2,}|tanweer\.example/i.test(blob);
+}
+
+function mergeSite(fresh: SiteIdentity, saved: Partial<SiteIdentity> | undefined): SiteIdentity {
+  const social = { ...fresh.social, ...saved?.social };
+  if (!social.whatsapp || /x/i.test(social.whatsapp)) social.whatsapp = fresh.social.whatsapp;
+  const office = (key: "ksa" | "egypt"): SiteOffice => {
+    const current = saved?.[key];
+    if (staleOffice(current)) return fresh[key];
+    return { ...fresh[key], ...current, fax: current?.fax || fresh[key].fax };
+  };
+  return {
+    ...fresh,
+    ...saved,
+    formEmail: !saved?.formEmail || saved.formEmail === "info@tanweer.sa" ? fresh.formEmail : saved.formEmail,
+    footerLegalAr: !saved?.footerLegalAr || /مؤقتة|يُستبدل/.test(saved.footerLegalAr) ? fresh.footerLegalAr : saved.footerLegalAr,
+    footerLegalEn: !saved?.footerLegalEn || /placeholder/i.test(saved.footerLegalEn) ? fresh.footerLegalEn : saved.footerLegalEn,
+    colors: { ...fresh.colors, ...saved?.colors },
+    social,
+    ksa: office("ksa"),
+    egypt: office("egypt"),
+  };
+}
 
 export function loadState(): AdminState {
   try {
@@ -613,14 +644,7 @@ export function loadState(): AdminState {
           ...parsed.settings?.sitemap,
           extra: parsed.settings?.sitemap?.extra ?? base.settings.sitemap.extra,
         },
-        site: {
-          ...base.settings.site,
-          ...parsed.settings?.site,
-          colors: { ...base.settings.site.colors, ...parsed.settings?.site?.colors },
-          social: { ...base.settings.site.social, ...parsed.settings?.site?.social },
-          ksa: { ...base.settings.site.ksa, ...parsed.settings?.site?.ksa },
-          egypt: { ...base.settings.site.egypt, ...parsed.settings?.site?.egypt },
-        },
+        site: mergeSite(base.settings.site, parsed.settings?.site),
       },
     };
   } catch {

@@ -15,20 +15,22 @@ export function PublicRedirects() {
 }
 
 export function NotFoundPage() {
+  const { lang } = useSite();
   return (
-    <div className="relative overflow-hidden px-6 py-24 text-center">
-      <div className="geo-light pointer-events-none absolute inset-0 opacity-20" />
-      <p className="text-sm font-bold tracking-[0.3em] text-gold">404</p>
-      <h1 className="mt-4 text-4xl font-bold text-navy">الصفحة غير موجودة</h1>
-      <p className="mx-auto mt-3 max-w-md text-muted">
-        المسار الذي طلبته غير متاح. يمكنك العودة للرئيسية أو تصفح خدمات تنوير.
+    <div className="wrap empty-page">
+      <span className="kicker">404</span>
+      <h1>{lang === "ar" ? "الصفحة غير موجودة" : "Page not found"}</h1>
+      <p>
+        {lang === "ar"
+          ? "المسار الذي طلبته غير متاح. يمكنك العودة للرئيسية أو التواصل مع تنوير."
+          : "That path is not available. Return home or contact Tanweer."}
       </p>
-      <div className="mt-8 flex justify-center gap-3">
-        <Link to="/" className="rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white">
-          الرئيسية
+      <div className="empty-actions">
+        <Link to="/" className="btn btn-navy">
+          {lang === "ar" ? "الرئيسية" : "Home"}
         </Link>
-        <Link to="/contact" className="rounded-xl border border-navy/15 px-5 py-2.5 text-sm font-semibold text-navy">
-          تواصل معنا
+        <Link to="/#contact" className="btn btn-outline">
+          {lang === "ar" ? "تواصل معنا" : "Contact"}
         </Link>
       </div>
     </div>
@@ -134,47 +136,38 @@ export function BlogPost() {
   const title = lang === "en" && post.titleEn ? post.titleEn : post.title;
   const excerpt = lang === "en" && post.excerptEn ? post.excerptEn : post.excerpt;
   return (
-    <article>
-      <section className="geo-bg relative overflow-hidden text-cream">
-        <div className="absolute inset-0 bg-navy/70" />
-        <div className="relative mx-auto max-w-3xl px-4 py-16">
-          <Link to="/blog" className="text-xs text-gold">
-            {lang === "ar" ? "← المدونة" : "← Blog"}
-          </Link>
-          {cat ? <p className="mt-3 text-xs tracking-[0.2em] text-gold">{lang === "en" ? cat.nameEn : cat.name}</p> : null}
-          <h1 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">{title}</h1>
-          <p className="mt-4 text-sm text-cream/70">
-            {post.author} · {new Date(post.publishedAt || post.createdAt).toLocaleDateString(lang === "ar" ? "ar-SA" : "en-GB")} · {readingMins(post.content)}{" "}
-            {lang === "ar" ? "د قراءة" : "min read"}
-          </p>
-        </div>
-      </section>
-      <div className="mx-auto max-w-3xl px-4 py-12">
-        <img src={post.cover} alt={post.coverAlt || title} className="mb-8 w-full object-cover" />
-        <p className="text-lg leading-8 text-muted">{excerpt}</p>
-        <div className="prose mt-8 max-w-none leading-8 text-ink" dangerouslySetInnerHTML={{ __html: post.content }} />
-        {post.tags?.length ? (
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {post.tags.map((t) => (
-              <li key={t} className="rounded-full bg-cream px-3 py-1 text-xs text-navy">
-                {t}
-              </li>
+    <article className="wrap article">
+      <Link to="/#blog" className="kicker">
+        {lang === "ar" ? "رؤى تنوير" : "Tanweer Insights"}
+      </Link>
+      {cat ? <p className="kicker">{lang === "en" ? cat.nameEn : cat.name}</p> : null}
+      <h1>{title}</h1>
+      <p className="meta">
+        {post.author} · {new Date(post.publishedAt || post.createdAt).toLocaleDateString(lang === "ar" ? "ar-SA" : "en-GB")} · {readingMins(post.content)}{" "}
+        {lang === "ar" ? "د قراءة" : "min read"}
+      </p>
+      <img className="cover" src={post.cover} alt={post.coverAlt || title} />
+      <p className="lead">{excerpt}</p>
+      <div className="body" dangerouslySetInnerHTML={{ __html: post.content }} />
+      {post.tags?.length ? (
+        <ul className="tags">
+          {post.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      ) : null}
+      {related.length ? (
+        <div className="related">
+          <h2>{lang === "ar" ? "مقالات ذات صلة" : "Related"}</h2>
+          <div className="related-grid">
+            {related.map((p) => (
+              <Link key={p.id} to={`/blog/${p.slug}`}>
+                {lang === "en" && p.titleEn ? p.titleEn : p.title}
+              </Link>
             ))}
-          </ul>
-        ) : null}
-        {related.length ? (
-          <div className="mt-14">
-            <h2 className="text-xl font-bold text-navy">{lang === "ar" ? "مقالات ذات صلة" : "Related"}</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {related.map((p) => (
-                <Link key={p.id} to={`/blog/${p.slug}`} className="bg-cream p-4">
-                  <p className="font-semibold text-navy">{lang === "en" && p.titleEn ? p.titleEn : p.title}</p>
-                </Link>
-              ))}
-            </div>
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </article>
   );
 }

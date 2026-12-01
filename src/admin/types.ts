@@ -366,6 +366,7 @@ export type SiteOffice = {
   addressAr: string;
   addressEn: string;
   phone: string;
+  fax: string;
   whatsapp: string;
   email: string;
 };

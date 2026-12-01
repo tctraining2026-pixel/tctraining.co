@@ -27,14 +27,8 @@ import { UsersPage } from "./admin/pages/UsersHub";
 import { RolesPage } from "./admin/pages/Roles";
 import { TicketsPage } from "./admin/pages/Tickets";
 import { Layout } from "./components/Layout";
-import { About } from "./pages/About";
-import { Contact } from "./pages/Contact";
 import { Home } from "./pages/Home";
-import { Methodology } from "./pages/Methodology";
-import { Programs } from "./pages/Programs";
-import { Sectors } from "./pages/Sectors";
-import { Services } from "./pages/Services";
-import { BlogIndex, BlogPost, CustomPublicPage, NotFoundPage, PublicRedirects } from "./pages/PublicExtras";
+import { BlogPost, CustomPublicPage, NotFoundPage, PublicRedirects } from "./pages/PublicExtras";
 
 export default function App() {
   return (
@@ -75,17 +69,17 @@ export default function App() {
             <Route element={<PublicRedirects />}>
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/methodology" element={<Methodology />} />
-                <Route path="/programs" element={<Programs />} />
-                <Route path="/sectors" element={<Sectors />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/blog" element={<BlogIndex />} />
+                <Route path="/about" element={<Navigate to="/#about" replace />} />
+                <Route path="/services" element={<Navigate to="/#services" replace />} />
+                <Route path="/methodology" element={<Navigate to="/#methodology" replace />} />
+                <Route path="/programs" element={<Navigate to="/#programmes" replace />} />
+                <Route path="/sectors" element={<Navigate to="/#sectors" replace />} />
+                <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+                <Route path="/blog" element={<Navigate to="/#blog" replace />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/p/:slug" element={<CustomPublicPage />} />
-                <Route path="/ksa" element={<Navigate to="/contact" replace />} />
-                <Route path="/egypt" element={<Navigate to="/contact" replace />} />
+                <Route path="/ksa" element={<Navigate to="/#contact" replace />} />
+                <Route path="/egypt" element={<Navigate to="/#contact" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Route>
